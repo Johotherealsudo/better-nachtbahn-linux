@@ -9,8 +9,8 @@
 You do not need the game first, the installer brings it. In a terminal, as your normal user:
 
 ```bash
-git clone https://github.com/Johotherealsudo/better-nachtbahn-arch
-bash better-nachtbahn-arch/install.sh
+git clone https://github.com/Johotherealsudo/better-nachtbahn-linux
+bash better-nachtbahn-linux/install.sh
 ```
 
 Then start **NACHTBAHN** from your app menu. The first time it downloads about 330 MB. No `git` yet?

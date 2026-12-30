@@ -4,7 +4,7 @@
 # Root is needed only when a package is missing, and on Ubuntu for one permission file. Both are shown and asked for first.
 set -euo pipefail
 
-RAW=${NB_RAW:-https://raw.githubusercontent.com/Johotherealsudo/better-nachtbahn-arch/main}
+RAW=${NB_RAW:-https://raw.githubusercontent.com/Johotherealsudo/better-nachtbahn-linux/main}
 ROOT=${NB_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/better-nachtbahn}
 APPS=${XDG_DATA_HOME:-$HOME/.local/share}/applications
 GAME=$ROOT/game

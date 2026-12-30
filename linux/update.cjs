@@ -4,7 +4,7 @@ const { spawn } = require('child_process'),
   fs = require('fs'),
   os = require('os'),
   path = require('path');
-const RAW = 'https://raw.githubusercontent.com/Johotherealsudo/better-nachtbahn-arch/main';
+const RAW = 'https://raw.githubusercontent.com/Johotherealsudo/better-nachtbahn-linux/main';
 // 2.7.5-2 is the second Linux build of the mod's version 2.7.5
 const parts = v => {
   const m = /^(\d{1,4})\.(\d{1,4})\.(\d{1,4})(?:-(\d{1,3}))?$/.exec(v);
