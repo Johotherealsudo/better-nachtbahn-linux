@@ -4,6 +4,8 @@
 
 ![Riding with a song on the phone](https://raw.githubusercontent.com/Johotherealsudo/better-nachtbahn/main/docs/ride.jpg)
 
+> **A hobby project, not an official Linux version.** It is for people who like to tinker. It stays on NACHTBAHN 1.6.1 and mod 2.8.0, comes without support, and may stop working at any time. The mod's main version is [the one for Windows](https://github.com/Johotherealsudo/better-nachtbahn). The current game, with its own Linux beta, is on [the developer's page](https://motatodev.itch.io/nachtbahn). It has a price there since 1.7.0; if you like the game, please get it there.
+
 ## Install
 
 You do not need the game first, the installer brings it. In a terminal, as your normal user:
