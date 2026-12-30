@@ -10,6 +10,11 @@ main() {
   rm -rf -- "$game" "${XDG_CONFIG_HOME:-$HOME/.config}/nachtbahn/Partitions/soundcloud"
   rm -f -- "${XDG_DATA_HOME:-$HOME/.local/share}/applications/better-nachtbahn.desktop"
   rmdir -- "$root" 2>/dev/null || true
+  local allowed=/etc/apparmor.d/better-nachtbahn-$(id -u)
+  if grep -qsF "\"$game/nachtbahn\"" "$allowed"; then
+    echo "Your password is needed to remove the game's permission file: $allowed"
+    { sudo apparmor_parser -R "$allowed" && sudo rm -f -- "$allowed"; } || echo 'The permission file is still there. It does no harm without the game.'
+  fi
   echo 'NACHTBAHN and the mod are gone. Your scores are still in ~/.config/nachtbahn.'
 }
 main "$@"

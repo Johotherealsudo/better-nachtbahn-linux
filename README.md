@@ -1,19 +1,31 @@
-# Better Nachtbahn for Arch Linux
+# Better Nachtbahn for Linux
 
-[NACHTBAHN](https://motatodev.itch.io/nachtbahn) by MotatoDev with the [Better Nachtbahn](https://github.com/Johotherealsudo/better-nachtbahn) mod, running natively on Arch Linux. No Wine, no Proton. Unofficial, made for game version 1.6.1.
+[NACHTBAHN](https://motatodev.itch.io/nachtbahn) by MotatoDev with the [Better Nachtbahn](https://github.com/Johotherealsudo/better-nachtbahn) mod, running natively on Linux: Arch, Debian, Ubuntu, Fedora, openSUSE and systems made from them. No Wine, no Proton. Unofficial, made for game version 1.6.1.
 
 ![Riding with a song on the phone](https://raw.githubusercontent.com/Johotherealsudo/better-nachtbahn/main/docs/ride.jpg)
 
 ## Install
 
-You do not need the game first, the installer brings it. In a terminal, as your normal user (needs `git`):
+You do not need the game first, the installer brings it. In a terminal, as your normal user:
 
 ```bash
 git clone https://github.com/Johotherealsudo/better-nachtbahn-arch
 bash better-nachtbahn-arch/install.sh
 ```
 
-Then start **NACHTBAHN** from your app menu. The first time it downloads about 330 MB. If one of the packages `7zip`, `gtk3`, `nss` or `alsa-lib` is missing, pacman asks you before it installs it. Nothing else needs root.
+Then start **NACHTBAHN** from your app menu. The first time it downloads about 330 MB. No `git` yet?
+
+| System | Install git |
+|---|---|
+| Arch, Manjaro, EndeavourOS | `sudo pacman -S git` |
+| Debian, Ubuntu, Mint, Pop!_OS | `sudo apt install git` |
+| Fedora, Nobara | `sudo dnf install git` |
+| openSUSE | `sudo zypper install git` |
+
+Your password is needed for two things only, and the installer says so before:
+
+- A missing part (7-Zip, GTK 3, NSS, ALSA, GBM). Your own package manager shows what it wants to install and asks you.
+- On Ubuntu 24.04 and newer: a small permission file in `/etc/apparmor.d`. Ubuntu forbids programs in the home folder to build a sandbox, and the game does not start without one. The file allows it for this game only. Uninstalling removes it.
 
 Look at [install.sh](install.sh) before you run it, as with every script from the internet. You can delete the cloned folder afterwards.
 
@@ -35,10 +47,12 @@ The same mod as on Windows: multiplayer, computer riders, speed feel, ride cam, 
 
 ## Good to know
 
-- Tested on an up-to-date Arch system that runs inside Windows (WSL), with an NVIDIA card: menu, riding, SoundCloud page, ad blocker, updating, uninstalling. Not yet tested: an Arch PC with its own desktop, AMD or Intel graphics, a real controller, and multiplayer between Linux and Windows. If something does not work, open an issue.
+- Installed and opened up to the menu in fresh virtual machines without a graphics card: Ubuntu 24.04, Debian 13, Fedora 43 and openSUSE Tumbleweed. Relatives such as Mint, Pop!_OS, Nobara or Manjaro should behave the same, but are not tested.
+- Ridden on an up-to-date Arch system that runs inside Windows (WSL), with an NVIDIA card: riding, SoundCloud page, ad blocker, updating, uninstalling. Not yet tested: a Linux PC with its own desktop, AMD or Intel graphics, a real controller, and multiplayer between Linux and Windows. If something does not work, open an issue.
 - Spotify needs the Spotify app on the same PC. The mod asks your desktop what is playing (MPRIS, like the media keys). It needs no Spotify login. Tested with a stand-in for the app, not with Spotify itself.
 - The SoundCloud login is kept in your home folder without extra encryption. Everybody who can read your files can use it.
-- Other systems with pacman may work too, but are not tested.
+- Systems with a fixed base (Bazzite, Silverblue, SteamOS): the installer names what is missing, and you add it the way your system wants it. Not tested. Alpine and NixOS will not work, they have no standard glibc setup.
+- Needs a 64-bit PC (x86_64).
 
 ## How it works
 
