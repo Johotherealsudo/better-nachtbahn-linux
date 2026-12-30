@@ -22,7 +22,16 @@ finish() {
   [ -z "$WORK" ] || rm -rf -- "$WORK"
   # started by the game's own update button: open the game again, whatever happened
   if [ -n "${NB_WAIT:-}" ] && [ -x "$GAME/nachtbahn" ]; then
-    (cd "$HOME" && NB_WAIT= NB_HOME= setsid "$GAME/nachtbahn" "$@" >/dev/null 2>&1 < /dev/null &)
+    (
+      cd "$HOME"
+      # files and connections the closed game left open must not reach the new one
+      for fd in /proc/self/fd/*; do
+        fd=${fd##*/}
+        [ "$fd" -le 2 ] || eval "exec $fd>&-"
+      done
+      unset NB_WAIT NB_HOME
+      setsid "$GAME/nachtbahn" "$@" >/dev/null 2>&1 < /dev/null &
+    )
   fi
   exit "$code"
 }
