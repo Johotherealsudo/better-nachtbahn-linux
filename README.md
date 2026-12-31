@@ -1,10 +1,10 @@
-# Better Nachtbahn Plus for Linux
+# Better Nachtbahn for Linux
 
-An unofficial mod for the Linux version of [NACHTBAHN](https://motatodev.itch.io/nachtbahn) by MotatoDev, made for version 1.7.1. It puts [Better Nachtbahn Plus](https://github.com/Johotherealsudo/better-nachtbahn-plus) 4.7.1 into the copy of the game that you own: speed feel, skies, outfits, computer riders, multiplayer, SoundCloud and Spotify on the phone.
+An unofficial mod for the Linux version of [NACHTBAHN](https://motatodev.itch.io/nachtbahn) by MotatoDev, made for version 1.7.1. It puts [Better Nachtbahn](https://github.com/Johotherealsudo/better-nachtbahn) 4.7.2 into the copy of the game that you own: speed feel, skies, outfits, computer riders, multiplayer, SoundCloud and Spotify on the phone.
 
 ![Riding with a song on the phone](https://raw.githubusercontent.com/Johotherealsudo/better-nachtbahn/main/docs/ride.jpg)
 
-> **A hobby project, not an official Linux version.** It is for people who like to tinker. It comes without support and may stop working at any time. The mod's main version is [the one for Windows](https://github.com/Johotherealsudo/better-nachtbahn-plus). Its maker has no Linux PC, so please read [what was tested](#what-was-tested) first.
+> **A hobby project, not an official Linux version.** It is for people who like to tinker. It comes without support and may stop working at any time. The mod's main version is [the one for Windows](https://github.com/Johotherealsudo/better-nachtbahn). Its maker has no Linux PC, so please read [what was tested](#what-was-tested) first.
 
 ## Install
 
@@ -60,7 +60,7 @@ In a virtual machine with Ubuntu 24.04 and no graphics card, on 31 December 2026
 
 **Not tested:**
 
-- **4.7.1 on a Linux system.** Its new parts (replay, Real light, cameras, mod presets) were tested on Windows with the same game data, checksum compared. For Linux only the installer's own tests ran again.
+- **4.7.2 on a Linux system.** Its new parts (replay, Real light, cameras, mod presets) were tested on Windows with the same game data, checksum compared. For Linux only the installer's own tests ran again.
 - **A ride.** The test system had no pass for the game, so nobody has seen the menu, the road or multiplayer with this version on Linux.
 - The ZIP from itch.io as a whole. Only the two files above are known, not the program that starts them.
 - A whole GNOME or KDE desktop, a real graphics card, a controller, the real Spotify app, a ride between Linux and Windows.
@@ -92,7 +92,7 @@ Until 2.8.0 this project installed game 1.6.1 with the older mod into `~/.local/
 
 No file of the game is in this project, and the pass of the game is never touched.
 
-Work on it: `bun test`. The installer takes the files next to it, so your changes count at once; `NB_MOD=/path/to/mod` takes your own copy of the mod. For a new version of Plus change `version`, `plus_commit` and `plus_sha256` in `pin.json` (`cd mod && LC_ALL=C sha256sum -- * | sha256sum`), for a new version of the game also `nachtbahn`, `game_sha256` and `program_sha256` from the developer's release page, and `switches`.
+Work on it: `bun test`. The installer takes the files next to it, so your changes count at once; `NB_MOD=/path/to/mod` takes your own copy of the mod. For a new version of the mod change `version`, `plus_commit` and `plus_sha256` in `pin.json` (`cd mod && LC_ALL=C sha256sum -- * | sha256sum`), for a new version of the game also `nachtbahn`, `game_sha256` and `program_sha256` from the developer's release page, and `switches`.
 
 ## Licence
 

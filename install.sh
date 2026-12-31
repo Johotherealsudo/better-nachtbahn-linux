@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Better Nachtbahn installer for Linux (unofficial). Puts Better Nachtbahn Plus into the copy of NACHTBAHN that you own.
+# Better Nachtbahn installer for Linux (unofficial). Puts Better Nachtbahn into the copy of NACHTBAHN that you own.
 #   bash install.sh [folder of the game]
 # What it does, all of it inside the folder of the game: puts the mod into resources/app, renames the game's app.asar to game.asar next to it,
 # and changes one byte in nachtbahn-bin, Electron's switch "load only app.asar". uninstall.sh undoes all of it.
@@ -116,13 +116,13 @@ main() {
   [ "$now" = "$(field program_sha256)" ] || fail 'this version of nachtbahn-bin is not known. Nothing was changed'
 
   # ---- get the mod ----
-  say "Better Nachtbahn Plus $v for NACHTBAHN $needs"
+  say "Better Nachtbahn $v for NACHTBAHN $needs"
   NEW=$res/app.new
   rm -rf -- "$NEW"
   mkdir "$NEW"
   if [ -n "${NB_MOD:-}" ]; then cp -- "$NB_MOD"/* "$NEW/"; else
     say 'Downloading the mod...'
-    load "https://codeload.github.com/Johotherealsudo/better-nachtbahn-plus/tar.gz/$commit" "$WORK/mod.tar.gz"
+    load "https://codeload.github.com/Johotherealsudo/better-nachtbahn/tar.gz/$commit" "$WORK/mod.tar.gz"
     tar -xzf "$WORK/mod.tar.gz" -C "$NEW" --strip-components 2 --wildcards '*/mod/*'
     [ "$(cd "$NEW" && sha256sum -- * | sum)" = "$(field plus_sha256)" ] || fail 'the download of the mod is not the expected one'
   fi
