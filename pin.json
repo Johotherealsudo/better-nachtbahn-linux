@@ -1,7 +1,7 @@
 {
-  "version": "4.6.0-1",
-  "plus_commit": "2e196248b9a7c504bfcf33bdaa089b5341904768",
-  "plus_sha256": "43d79db83a6cc0d6a81743908c11456e2695ae2a33f88e641d138c6d9e3911c8",
+  "version": "4.7.0-1",
+  "plus_commit": "11ad78ddb1bdaa272dd882480d1dae9dc00857d0",
+  "plus_sha256": "f417c8fbdc0fed6d81996fe2a2dfe6ce18987c22bdd0fe69a7e2b653093c96ca",
   "nachtbahn": "1.7.1",
   "game_sha256": "2598376cfc3316321ce2dfc54b040210158369b68b9f9b5477b757a89615d8ae",
   "program_sha256": "aecc5981c14543eace05d04d91ff8baf2e8b4b33b433fc180dea68758286b312",
