@@ -53,6 +53,18 @@ test("an unknown game, a foreign mod and a damaged program are refused, and noth
   writeFileSync(join(G, "nachtbahn-bin"), program(SWITCHES, "x".repeat(32))); refused("not known"); writeFileSync(join(G, "nachtbahn-bin"), program(SWITCHES));
   mkdirSync(join(G, "resources/app")); writeFileSync(join(G, "resources/app/own.js"), ""); refused("is not from this mod");
 });
+test("over an older mod: nothing of it stays, and a second folder with odd signs works too", () => {
+  install(); const app = join(G, "resources/app"); writeFileSync(join(app, "old-part.cjs"), "x"); writeFileSync(join(app, "linux.json"), readFileSync(join(app, "linux.json"), "utf8").replace("4.2.1-1", "4.1.0-1")); mkdirSync(join(G, "resources/app.new")); writeFileSync(join(G, "resources/app.new/half"), "x");
+  expect(install().code).toBe(0); expect(existsSync(join(app, "old-part.cjs"))).toBe(false); expect(existsSync(join(G, "resources/app.new"))).toBe(false); expect(readFileSync(join(app, "linux.json"), "utf8")).toContain("4.2.1-1");
+  expect(run(join(app, "uninstall.sh")).text).toContain("byte for byte");
+  const odd = join(T, "Müller's games $(x) [1]"); cpSync(G, odd, { recursive: true }); const before = files(odd), i = install([odd]); expect(i.code).toBe(0);
+  // the printed command is run exactly as it stands there
+  const u = Bun.spawnSync(["bash", "-c", i.text.split("To remove it: ")[1].split("\n")[0]], { env: { PATH: process.env.PATH!, HOME: join(T, "home") } }); expect(u.stdout.toString()).toContain("byte for byte"); expect(files(odd)).toEqual(before);
+});
+test("the old 2.8 copy of this project is not taken for the game", () => {
+  rmSync(G, { recursive: true }); const old = join(T, "home/.local/share/better-nachtbahn/game/resources"); mkdirSync(old, { recursive: true }); writeFileSync(join(old, "game.asar"), "1.6.1"); writeFileSync(join(old, "../nachtbahn"), "");
+  expect(install([]).text).toContain("was not found");
+});
 test("a running game is refused by both", async () => {
   chmodSync(join(G, "nachtbahn-bin"), 0o755); let p = Bun.spawn([join(G, "nachtbahn-bin"), "-c", "sleep 20; :"]);
   try { expect(install().text).toContain("is running") } finally { p.kill(); await p.exited }

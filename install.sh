@@ -146,7 +146,10 @@ main() {
   [ "$asar" != "$res/app.asar" ] || mv -f -- "$asar" "$res/game.asar"
 
   say 'Done. Start NACHTBAHN as always, the mod is in it.'
-  say "To remove it: bash '$app/uninstall.sh'"
+  printf 'To remove it: bash %q\n' "$app/uninstall.sh"
+  if [ "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns 2>/dev/null || echo 0)" = 1 ] && ! grep -qsF "\"$bin\"" /etc/apparmor.d/*; then
+    say "If the game does not start on this Ubuntu, with or without the mod: ubuntu.sh in this project gives it the permission that is missing."
+  fi
 }
 
 main "$@"
