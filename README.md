@@ -53,20 +53,29 @@ The mod leaves the locks of the game's window for mods as they are: no internet,
 In a virtual machine with Ubuntu 24.04 and no graphics card, on 31 December 2026:
 
 - Installing and uninstalling, with `nachtbahn-bin` and `app.asar` exactly as the developer published their checksums. After uninstalling, the folder was the same as before.
-- The installer as the update button starts it: it waited for the game to close, installed and opened it again. The button itself only against a pretend GitHub.
+- The update in the running game against a pretend GitHub: the game closed, the new version went over the older one, and the game opened again. With a damaged download the old mod stayed.
+- A folder with spaces and an umlaut in its name, and the permission for Ubuntu below.
 - The game opens with the mod up to its first page, without errors. SoundCloud loads and its lists are read.
-- The F8 page, the song in the locked window and its three buttons on X11 (Openbox), the F8 page on Wayland (Sway). This was done with a small stand-in for the game's window for mods, and a stand-in for the Spotify app.
+- The F8 page, the song in the locked window and its three buttons on X11 (Openbox), the F8 page on Wayland (Sway and GNOME's window manager). This was done with a small stand-in for the game's window for mods, and a stand-in for the Spotify app.
 
 **Not tested:**
 
 - **A ride.** The test system had no pass for the game, so nobody has seen the menu, the road or multiplayer with this version on Linux.
 - The ZIP from itch.io as a whole. Only the two files above are known, not the program that starts them.
-- GNOME, KDE, a real graphics card, a controller, the real Spotify app, a ride between Linux and Windows.
+- A whole GNOME or KDE desktop, a real graphics card, a controller, the real Spotify app, a ride between Linux and Windows.
 - Any system other than Ubuntu 24.04. The Steam Deck was not tried, and the Windows version through Wine or Proton is not supported.
 
-Newer versions of Ubuntu forbid programs in the home folder to build a sandbox. On 24.04 `nachtbahn-bin` did not start by itself for this reason, with or without the mod. If the game does not run without the mod, the mod cannot help, please ask the developer.
-
 If something does not work, open an issue. Maybe somebody finds the time.
+
+## The game does not start on Ubuntu 24.04 or newer?
+
+Ubuntu forbids programs in the home folder to build a sandbox, and the game does not start without one, with or without the mod. Started from a terminal it then complains about `chrome-sandbox`. This gives the game, and only the game, the permission:
+
+```bash
+bash better-nachtbahn-linux/ubuntu.sh /path/to/the/game
+```
+
+It shows the small file it adds in `/etc/apparmor.d` and asks for your password. `bash better-nachtbahn-linux/ubuntu.sh remove` takes it away again. Please do not start the game with `--no-sandbox` instead, that opens the lock for websites.
 
 ## You had the old version from here?
 
