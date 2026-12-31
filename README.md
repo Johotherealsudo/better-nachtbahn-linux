@@ -1,6 +1,6 @@
 # Better Nachtbahn Plus for Linux
 
-An unofficial mod for the Linux version of [NACHTBAHN](https://motatodev.itch.io/nachtbahn) by MotatoDev, made for version 1.7.1. It puts [Better Nachtbahn Plus](https://github.com/Johotherealsudo/better-nachtbahn-plus) 4.2.1 into the copy of the game that you own: speed feel, skies, outfits, computer riders, multiplayer, SoundCloud and Spotify on the phone.
+An unofficial mod for the Linux version of [NACHTBAHN](https://motatodev.itch.io/nachtbahn) by MotatoDev, made for version 1.7.1. It puts [Better Nachtbahn Plus](https://github.com/Johotherealsudo/better-nachtbahn-plus) 4.6.0 into the copy of the game that you own: speed feel, skies, outfits, computer riders, multiplayer, SoundCloud and Spotify on the phone.
 
 ![Riding with a song on the phone](https://raw.githubusercontent.com/Johotherealsudo/better-nachtbahn/main/docs/ride.jpg)
 
@@ -50,7 +50,7 @@ The mod leaves the locks of the game's window for mods as they are: no internet,
 
 ## What was tested
 
-In a virtual machine with Ubuntu 24.04 and no graphics card, on 31 December 2026:
+In a virtual machine with Ubuntu 24.04 and no graphics card, on 31 December 2026, with 4.2.1 of the mod:
 
 - Installing and uninstalling, with `nachtbahn-bin` and `app.asar` exactly as the developer published their checksums. After uninstalling, the folder was the same as before.
 - The update in the running game against a pretend GitHub: the game closed, the new version went over the older one, and the game opened again. With a damaged download the old mod stayed.
@@ -60,6 +60,7 @@ In a virtual machine with Ubuntu 24.04 and no graphics card, on 31 December 2026
 
 **Not tested:**
 
+- **4.6.0 on a Linux system.** Its new parts (replay, Real light, mod presets) were tested on Windows with the same game data, checksum compared. For Linux only the installer's own tests ran again.
 - **A ride.** The test system had no pass for the game, so nobody has seen the menu, the road or multiplayer with this version on Linux.
 - The ZIP from itch.io as a whole. Only the two files above are known, not the program that starts them.
 - A whole GNOME or KDE desktop, a real graphics card, a controller, the real Spotify app, a ride between Linux and Windows.

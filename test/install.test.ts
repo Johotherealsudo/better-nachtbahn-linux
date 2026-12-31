@@ -54,8 +54,8 @@ test("an unknown game, a foreign mod and a damaged program are refused, and noth
   mkdirSync(join(G, "resources/app")); writeFileSync(join(G, "resources/app/own.js"), ""); refused("is not from this mod");
 });
 test("over an older mod: nothing of it stays, and a second folder with odd signs works too", () => {
-  install(); const app = join(G, "resources/app"); writeFileSync(join(app, "old-part.cjs"), "x"); writeFileSync(join(app, "linux.json"), readFileSync(join(app, "linux.json"), "utf8").replace("4.2.1-1", "4.1.0-1")); mkdirSync(join(G, "resources/app.new")); writeFileSync(join(G, "resources/app.new/half"), "x");
-  expect(install().code).toBe(0); expect(existsSync(join(app, "old-part.cjs"))).toBe(false); expect(existsSync(join(G, "resources/app.new"))).toBe(false); expect(readFileSync(join(app, "linux.json"), "utf8")).toContain("4.2.1-1");
+  install(); const app = join(G, "resources/app"); writeFileSync(join(app, "old-part.cjs"), "x"); writeFileSync(join(app, "linux.json"), readFileSync(join(app, "linux.json"), "utf8").replace(/"version": "[^"]*"/, `"version": "4.1.0-1"`)); mkdirSync(join(G, "resources/app.new")); writeFileSync(join(G, "resources/app.new/half"), "x");
+  expect(install().code).toBe(0); expect(existsSync(join(app, "old-part.cjs"))).toBe(false); expect(existsSync(join(G, "resources/app.new"))).toBe(false); expect(readFileSync(join(app, "linux.json"), "utf8")).toContain(JSON.parse(readFileSync(join(import.meta.dir, "../pin.json"), "utf8")).version);
   expect(run(join(app, "uninstall.sh")).text).toContain("byte for byte");
   const odd = join(T, "Müller's games $(x) [1]"); cpSync(G, odd, { recursive: true }); const before = files(odd), i = install([odd]); expect(i.code).toBe(0);
   // the printed command is run exactly as it stands there
