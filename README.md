@@ -1,71 +1,88 @@
-# Better Nachtbahn for Linux
+# Better Nachtbahn Plus for Linux
 
-[NACHTBAHN](https://motatodev.itch.io/nachtbahn) by MotatoDev with the [Better Nachtbahn](https://github.com/Johotherealsudo/better-nachtbahn) mod, running natively on Linux: Arch, Debian, Ubuntu, Fedora, openSUSE and systems made from them. No Wine, no Proton. Unofficial, made for game version 1.6.1.
+An unofficial mod for the Linux version of [NACHTBAHN](https://motatodev.itch.io/nachtbahn) by MotatoDev, made for version 1.7.1. It puts [Better Nachtbahn Plus](https://github.com/Johotherealsudo/better-nachtbahn-plus) 4.2.1 into the copy of the game that you own: speed feel, skies, outfits, computer riders, multiplayer, SoundCloud and Spotify on the phone.
 
 ![Riding with a song on the phone](https://raw.githubusercontent.com/Johotherealsudo/better-nachtbahn/main/docs/ride.jpg)
 
-> **A hobby project, not an official Linux version.** It is for people who like to tinker. It stays on NACHTBAHN 1.6.1 and mod 2.8.0, comes without support, and may stop working at any time. The mod's main version is [the one for Windows](https://github.com/Johotherealsudo/better-nachtbahn). The current game, with its own Linux beta, is on [the developer's page](https://motatodev.itch.io/nachtbahn). It has a price there since 1.7.0; if you like the game, please get it there.
+> **A hobby project, not an official Linux version.** It is for people who like to tinker. It comes without support and may stop working at any time. The mod's main version is [the one for Windows](https://github.com/Johotherealsudo/better-nachtbahn-plus). Its maker has no Linux PC, so please read [what was tested](#what-was-tested) first.
 
 ## Install
 
-You do not need the game first, the installer brings it. In a terminal, as your normal user:
+1. Get the game from [its own page](https://motatodev.itch.io/nachtbahn). It has a price there; who had it before 1.7.0 keeps it. Take **nachtbahn-linux.zip**, not the Windows version.
+2. Unpack it, start it once without the mod and see that it runs. Then close it.
+3. In a terminal, as your normal user:
 
 ```bash
 git clone https://github.com/Johotherealsudo/better-nachtbahn-linux
 bash better-nachtbahn-linux/install.sh
 ```
 
-Then start **NACHTBAHN** from your app menu. The first time it downloads about 330 MB. No `git` yet?
+Then start NACHTBAHN as always. The mod is in it.
 
-| System | Install git |
-|---|---|
-| Arch, Manjaro, EndeavourOS | `sudo pacman -S git` |
-| Debian, Ubuntu, Mint, Pop!_OS | `sudo apt install git` |
-| Fedora, Nobara | `sudo dnf install git` |
-| openSUSE | `sudo zypper install git` |
+The installer looks for the game in the itch app, Downloads, Desktop, Documents, Games, Applications and `~/.local/share`. If it is somewhere else, name the folder: `bash better-nachtbahn-linux/install.sh /path/to/the/game`.
 
-Your password is needed for two things only, and the installer says so before:
-
-- A missing part (7-Zip, GTK 3, NSS, ALSA, GBM). Your own package manager shows what it wants to install and asks you.
-- On Ubuntu 24.04 and newer: a small permission file in `/etc/apparmor.d`. Ubuntu forbids programs in the home folder to build a sandbox, and the game does not start without one. The file allows it for this game only. Uninstalling removes it.
-
-Look at [install.sh](install.sh) before you run it, as with every script from the internet. You can delete the cloned folder afterwards.
+It never asks for your password and changes nothing outside of the folder of the game. It stops and says why when the game is missing, open or another version. Look at [install.sh](install.sh) before you run it, as with every script from the internet.
 
 ## Uninstall
 
-Right click on NACHTBAHN in the app menu, **Uninstall NACHTBAHN and the mod**, or:
+Close the game, then:
 
 ```bash
-~/.local/share/better-nachtbahn/game/uninstall.sh
+bash better-nachtbahn-linux/uninstall.sh /path/to/the/game
 ```
 
-Your scores and settings stay in `~/.config/nachtbahn`, the SoundCloud login is deleted.
+The installer also prints a command that works without the cloned folder. The game is then the original again, byte for byte. Your scores, settings and your pass stay, the SoundCloud login is deleted.
 
-## What you get
+## What is different from Windows
 
-The same mod as on Windows: multiplayer, computer riders, speed feel, ride cam, skies, SoundCloud with an ad blocker, Spotify and the phone display. All of it is described [in the main project](https://github.com/Johotherealsudo/better-nachtbahn#what-you-get). It is the same multiplayer as on Windows, so both sides need the same mod version.
+| Part | On Linux |
+|---|---|
+| Riding, speed feel, skies, outfits, computer riders, multiplayer | The same files as on Windows. Everybody in a ride needs the same mod version |
+| SoundCloud, ad blocker | The same. If the game was started with `--no-sandbox`, SoundCloud stays off, because then a website would not be locked in |
+| Spotify | The mod asks your desktop what is playing (MPRIS, like the media keys), with `busctl` from systemd. Without systemd there is no Spotify, everything else works |
+| **F8** page in the game's window for mods | Works. On X11 it lies exactly over the game. On Wayland a program may not choose its place, so the page takes the whole screen |
+| **Update the mod** | Looks at this project, not at the Windows one. So a new version may come later here, or not at all |
+| The game's own **Look for updates** | Off while the mod is in. The mod fits one version of the game only, and the game would load a newer one into it. For a new version of the game unpack its new ZIP, then install the mod again when there is one for it |
+| Uninstalling | The command above, there is no menu entry |
+| Login of SoundCloud | Kept in your home folder without extra encryption. Everybody who can read your files can use it |
 
-**Update the mod** in Settings, Game brings new versions of the mod and of the game. The game's own "Look for updates" does nothing here, because it knows only the Windows installer.
+The mod leaves the locks of the game's window for mods as they are: no internet, no files, no login for mods.
 
-## Good to know
+## What was tested
 
-- Installed and opened up to the menu in fresh virtual machines without a graphics card: Ubuntu 24.04, Debian 13, Fedora 43 and openSUSE Tumbleweed. Relatives such as Mint, Pop!_OS, Nobara or Manjaro should behave the same, but are not tested.
-- Ridden on an up-to-date Arch system that runs inside Windows (WSL), with an NVIDIA card: riding, SoundCloud page, ad blocker, updating, uninstalling. Not yet tested: a Linux PC with its own desktop, AMD or Intel graphics, a real controller, and multiplayer between Linux and Windows. If something does not work, open an issue.
-- Spotify needs the Spotify app on the same PC. The mod asks your desktop what is playing (MPRIS, like the media keys). It needs no Spotify login. Tested with a stand-in for the app, not with Spotify itself.
-- The SoundCloud login is kept in your home folder without extra encryption. Everybody who can read your files can use it.
-- Systems with a fixed base (Bazzite, Silverblue, SteamOS): the installer names what is missing, and you add it the way your system wants it. Not tested. Alpine and NixOS will not work, they have no standard glibc setup.
-- Needs a 64-bit PC (x86_64).
+In a virtual machine with Ubuntu 24.04 and no graphics card, on 31 December 2026:
+
+- Installing and uninstalling, with `nachtbahn-bin` and `app.asar` exactly as the developer published their checksums. After uninstalling, the folder was the same as before.
+- The installer as the update button starts it: it waited for the game to close, installed and opened it again. The button itself only against a pretend GitHub.
+- The game opens with the mod up to its first page, without errors. SoundCloud loads and its lists are read.
+- The F8 page, the song in the locked window and its three buttons on X11 (Openbox), the F8 page on Wayland (Sway). This was done with a small stand-in for the game's window for mods, and a stand-in for the Spotify app.
+
+**Not tested:**
+
+- **A ride.** The test system had no pass for the game, so nobody has seen the menu, the road or multiplayer with this version on Linux.
+- The ZIP from itch.io as a whole. Only the two files above are known, not the program that starts them.
+- GNOME, KDE, a real graphics card, a controller, the real Spotify app, a ride between Linux and Windows.
+- Any system other than Ubuntu 24.04. The Steam Deck was not tried, and the Windows version through Wine or Proton is not supported.
+
+Newer versions of Ubuntu forbid programs in the home folder to build a sandbox. On 24.04 `nachtbahn-bin` did not start by itself for this reason, with or without the mod. If the game does not run without the mod, the mod cannot help, please ask the developer.
+
+If something does not work, open an issue. Maybe somebody finds the time.
+
+## You had the old version from here?
+
+Until 2.8.0 this project installed game 1.6.1 with the older mod into `~/.local/share/better-nachtbahn`. It gets no new versions, and its update button no longer finds an answer. To remove it: `~/.local/share/better-nachtbahn/game/uninstall.sh`
 
 ## How it works
 
-The installer never runs a Windows program. It puts four things together and compares the first two with the checksums in [version.json](version.json):
+[pin.json](pin.json) is the one place that says which commit of the mod and which version of the game belong together, with their checksums. The installer compares all of them, then does three things in the folder of the game:
 
-1. [Electron](https://github.com/electron/electron), the program the game is made with, in its official Linux version.
-2. The game's setup from [its developer's release page](https://github.com/motato2/nachtbahn-releases). It is unpacked, and only the game's package is kept. No file of the game is in this project.
-3. The mod from its own project, at one fixed commit.
-4. The files in [linux](linux), which replace the parts that need Windows: a function for the screen size, the update button and the Spotify part.
+1. The mod goes into `resources/app`. Some files differ from Windows: [linux.cjs](linux/linux.cjs) starts first, [spotify.cjs](linux/spotify.cjs) and [update.cjs](linux/update.cjs) replace the ones for Windows, and two sentences in `music.js` say "desktop" instead of "Windows".
+2. `resources/app.asar` gets the name `game.asar`. Its content is not changed.
+3. One byte in `nachtbahn-bin` changes, one of [Electron's switches](https://www.electronjs.org/docs/latest/tutorial/fuses): the folder `app` may be loaded.
 
-Work on it: `bun test`. To install your own copy with your changes: `NB_SOURCE=$PWD bash install.sh`.
+No file of the game is in this project, and the pass of the game is never touched.
+
+Work on it: `bun test`. The installer takes the files next to it, so your changes count at once; `NB_MOD=/path/to/mod` takes your own copy of the mod. For a new version of Plus change `version`, `plus_commit` and `plus_sha256` in `pin.json` (`cd mod && LC_ALL=C sha256sum -- * | sha256sum`), for a new version of the game also `nachtbahn`, `game_sha256` and `program_sha256` from the developer's release page, and `switches`.
 
 ## Licence
 

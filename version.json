@@ -1,9 +1,0 @@
-{
-  "version": "2.8.0-1",
-  "nachtbahn": "1.6.1",
-  "setup_sha512": "009d0b44573b731b9378fc7904be37986edb5dbd3261d484059498ac1b50dff8bc547fdcad3849c4f59fdaefd11997847820a8866ef05bd43e7d5bbc4f88c7cf",
-  "asar_sha256": "cfef5e4cc8e74082b2ce3b29b425d360064701ed0e64b274423cde37e97cc19e",
-  "electron": "45.8.2",
-  "electron_sha256": "fac4e412c83c71d4fe78c098aba46486db84e76e7511bce28dfe914ee2c737a3",
-  "mod_commit": "61dabaf97127c4e75532d46f2d7bb0e00a55a6b9"
-}

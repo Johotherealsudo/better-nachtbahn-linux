@@ -1,13 +1,13 @@
 import { expect, mock, test } from "bun:test";
 mock.module("electron", () => ({ net: {} }));
-mock.module("../linux/linux.json", () => ({ default: { version: "2.7.5-1" }, version: "2.7.5-1" }));
+mock.module("../linux/linux.json", () => ({ default: { version: "4.2.1-1" }, version: "4.2.1-1" }));
 const { newer } = require("../linux/update.cjs"), { read, allowed } = require("../linux/spotify.cjs");
 const V = (data: any) => ({ data });
 test("a newer version and a newer Linux build are found, nothing else", () => {
-  expect(newer("2.7.6-1", "2.7.5-1")).toBe(true);
-  expect(newer("2.7.5-2", "2.7.5-1")).toBe(true);
-  expect(newer("2.10.0", "2.9.9-3")).toBe(true);
-  for (const v of ["2.7.5-1", "2.7.5", "2.7.4-9", "x", "2.7", "", "2.7.6;rm"]) expect(newer(v, "2.7.5-1")).toBe(false);
+  expect(newer("4.2.2-1", "4.2.1-1")).toBe(true);
+  expect(newer("4.2.1-2", "4.2.1-1")).toBe(true);
+  expect(newer("4.10.0", "4.9.9-3")).toBe(true);
+  for (const v of ["4.2.1-1", "4.2.1", "4.2.0-9", "x", "4.2", "", "4.2.2;rm"]) expect(newer(v, "4.2.1-1")).toBe(false);
 });
 test("the desktop's answer becomes a song", () => {
   const p = { PlaybackStatus: V("Playing"), Position: V(30e6), Shuffle: V(true), LoopStatus: V("Track"), Metadata: V({ "xesam:title": V("A"), "xesam:artist": V(["B", "C"]), "mpris:length": V(200e6), "mpris:trackid": V("/t/1"), "mpris:artUrl": V("https://i.scdn.co/image/x") }) };
