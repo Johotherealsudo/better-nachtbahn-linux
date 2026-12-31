@@ -10,8 +10,8 @@ test("a newer version and a newer Linux build are found, nothing else", () => {
   for (const v of ["4.2.1-1", "4.2.1", "4.2.0-9", "x", "4.2", "", "4.2.2;rm"]) expect(newer(v, "4.2.1-1")).toBe(false);
 });
 test("the desktop's answer becomes a song", () => {
-  const p = { PlaybackStatus: V("Playing"), Position: V(30e6), Shuffle: V(true), LoopStatus: V("Track"), Metadata: V({ "xesam:title": V("A"), "xesam:artist": V(["B", "C"]), "mpris:length": V(200e6), "mpris:trackid": V("/t/1"), "mpris:artUrl": V("https://i.scdn.co/image/x") }) };
-  expect(read(p)).toEqual({ song: { title: "A", artist: "B, C", paused: false, pos: 30, dur: 200, shuffle: true, repeat: "one", off: [] }, id: "/t/1", length: 200e6, art: "https://i.scdn.co/image/x" });
+  const p = { PlaybackStatus: V("Playing"), Position: V(30.5e6), Shuffle: V(true), LoopStatus: V("Track"), Metadata: V({ "xesam:title": V("A"), "xesam:artist": V(["B", "C"]), "mpris:length": V(200e6), "mpris:trackid": V("/t/1"), "mpris:artUrl": V("https://i.scdn.co/image/x") }) };
+  expect(read(p)).toEqual({ song: { title: "A", artist: "B, C", paused: false, pos: 30.5, dur: 200, shuffle: true, repeat: "one", off: [] }, id: "/t/1", length: 200e6, art: "https://i.scdn.co/image/x" });
 });
 test("an empty answer is no song, and missing buttons are named", () => {
   expect(read({}).song).toEqual({ title: "", artist: "", paused: true, pos: 0, dur: 0, shuffle: false, repeat: "", off: ["shuffle", "repeat"] });

@@ -1,6 +1,6 @@
 # Better Nachtbahn for Linux
 
-An unofficial mod for the Linux version of [NACHTBAHN](https://motatodev.itch.io/nachtbahn) by MotatoDev, made for version 1.7.1. It puts [Better Nachtbahn](https://github.com/Johotherealsudo/better-nachtbahn) 4.8.0 into the copy of the game that you own: speed feel, skies, outfits, computer riders, multiplayer, SoundCloud and Spotify on the phone.
+An unofficial mod for the Linux version of [NACHTBAHN](https://motatodev.itch.io/nachtbahn) by MotatoDev, made for version 1.7.1. It puts [Better Nachtbahn](https://github.com/Johotherealsudo/better-nachtbahn) 4.9.1 into the copy of the game that you own: speed feel, skies, outfits, computer riders, multiplayer, SoundCloud and Spotify on the phone.
 
 ![Riding with a song on the phone](https://raw.githubusercontent.com/Johotherealsudo/better-nachtbahn/main/docs/ride.jpg)
 
@@ -58,7 +58,7 @@ In a virtual machine with Ubuntu 24.04 and no graphics card, on 31 December 2026
 - The game opens with the mod up to its first page, without errors. SoundCloud loads and its lists are read.
 - The F8 page, the song in the locked window and its three buttons on X11 (Openbox), the F8 page on Wayland (Sway and GNOME's window manager). This was done with a small stand-in for the game's window for mods, and a stand-in for the Spotify app.
 
-With 4.8.0, on a fresh Ubuntu 24.04 in the same kind of machine, on 31 December 2026: installing from GitHub, the start up to the first page without errors, the search for lyrics, and uninstalling (both files as before).
+With 4.9.1, on a fresh Ubuntu 24.04 in the same kind of machine, on 31 December 2026: installing, the start up to the first page without errors, the search for lyrics with a time for every word, and uninstalling (both files as before). The new Lyrics page and the menu button in the game's window for mods were tested on Windows only.
 
 **Not tested:**
 

@@ -21,6 +21,11 @@ const names = async () =>
 const all = async name => (await bus(name, PATH, 'org.freedesktop.DBus.Properties', 'GetAll', 's', PLAYER))[0];
 const set = (name, what, type, v) => bus(name, PATH, 'org.freedesktop.DBus.Properties', 'Set', 'ssv', PLAYER, what, type, v);
 
+// exact to a thousandth of a second: the lyrics on the road follow it
+const at = (v, dur) => {
+  const x = Math.round(Math.max(0, +v || 0) / 1e3) / 1e3;
+  return dur ? Math.min(dur, x) : x;
+};
 // the desktop's answer as the page wants it
 const read = p => {
   const m = p.Metadata?.data || {},
@@ -32,7 +37,7 @@ const read = p => {
       title: t(m['xesam:title']),
       artist: t(m['xesam:artist']),
       paused: p.PlaybackStatus?.data != 'Playing',
-      pos: dur ? Math.min(dur, s(p.Position)) : s(p.Position),
+      pos: at(p.Position?.data, dur),
       dur,
       shuffle: !!p.Shuffle?.data,
       repeat: { Track: 'one', Playlist: 'all' }[p.LoopStatus?.data] || '',
@@ -71,7 +76,7 @@ module.exports = send => {
     cover = '',
     falls = 0;
   const say = x => {
-    const k = JSON.stringify([x, cover.length]);
+    const k = JSON.stringify([{ ...x, pos: Math.floor(x.pos || 0) }, cover.length]); // told once a second, not with every look
     if (k == said || !on) return;
     said = k;
     send((last = x));
