@@ -50,7 +50,7 @@ module.exports = ({ app, net, game, tell }) => {
       return set(
         !newer(p.version, now)
           ? { state: 'none' }
-          : { state: newer(p.nachtbahn, game) ? 'game' : 'found', next: p.version, needs: p.nachtbahn },
+          : { state: newer(p.nachtbahn, game()) ? 'game' : 'found', next: p.version, needs: p.nachtbahn },
       );
     } catch {
       return set({ state: asked ? 'failed' : 'idle' });
