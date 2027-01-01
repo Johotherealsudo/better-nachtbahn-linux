@@ -33,9 +33,9 @@ test("without the sandbox SoundCloud stays off, with it nothing is touched", () 
 test("the update button: older, newer, a newer game, and the installer gets the folder of the game", async () => {
   const m = join(T, "up"); mkdirSync(m); cpSync(join(LINUX, "update.cjs"), join(m, "update.cjs")); writeFileSync(join(m, "linux.json"), '{"version":"4.2.1-1"}');
   let pin: any = {}, quit = 0; const out = join(T, "out"), script = `#!/usr/bin/env bash\n# Better Nachtbahn installer\necho "$NB_WAIT $NACHTBAHN_PATH" > '${out}'\n`;
-  const make = () => require(join(m, "update.cjs"))({ app: { getPath: () => T, quit: () => quit++ }, game: () => "1.7.1", tell() {}, net: { fetch: async (u: string) => new Response(u.endsWith("pin.json") ? JSON.stringify(pin) : script) } });
+  const make = () => require(join(m, "update.cjs"))({ app: { getPath: () => T, quit: () => quit++ }, game: () => "1.8.0", tell() {}, net: { fetch: async (u: string) => new Response(u.endsWith("pin.json") ? JSON.stringify(pin) : script) } });
   const look = async (version: string, nachtbahn: string) => { pin = { version, nachtbahn }; return (await make().look(true)).state };
-  expect(await look("4.2.1-1", "1.7.1")).toBe("none"); expect(await look("4.2.1-2", "1.7.1")).toBe("found"); expect(await look("4.3.0-1", "1.8.0")).toBe("game"); expect(await look("x", "1.7.1")).toBe("failed");
-  pin = { version: "4.3.0-1", nachtbahn: "1.7.1" }; const up = make(); await up.look(true); expect((await up.go()).state).toBe("loading"); await Bun.sleep(1100); expect(quit).toBe(1);
+  expect(await look("4.2.1-1", "1.8.0")).toBe("none"); expect(await look("4.2.1-2", "1.8.0")).toBe("found"); expect(await look("4.3.0-1", "1.9.0")).toBe("game"); expect(await look("x", "1.8.0")).toBe("failed");
+  pin = { version: "4.3.0-1", nachtbahn: "1.8.0" }; const up = make(); await up.look(true); expect((await up.go()).state).toBe("loading"); await Bun.sleep(1100); expect(quit).toBe(1);
   expect(readFileSync(out, "utf8").trim()).toBe("1 " + join(process.execPath, "..")); expect(make().get().state).toBe("broken"); expect(existsSync(join(T, "nb-update.json"))).toBe(false);
 });

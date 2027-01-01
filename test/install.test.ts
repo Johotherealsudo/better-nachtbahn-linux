@@ -47,7 +47,7 @@ test("the game is found by itself, and what stands in the way is named", () => {
 });
 test("an unknown game, a foreign mod and a damaged program are refused, and nothing changes", () => {
   const refused = (why: string) => { const b = files(G), r = install(); expect(r.text).toContain(why); expect(r.code).toBe(1); expect(files(G)).toEqual(b) };
-  writeFileSync(join(G, "resources/app.asar"), "a newer game"); refused("this is not NACHTBAHN 1.7.1"); writeFileSync(join(G, "resources/app.asar"), "the game");
+  writeFileSync(join(G, "resources/app.asar"), "a newer game"); refused("this is not NACHTBAHN 1.8.0"); writeFileSync(join(G, "resources/app.asar"), "the game");
   writeFileSync(join(G, "nachtbahn-bin"), Buffer.concat([program(SWITCHES), Buffer.from("x")])); refused("not known");
   writeFileSync(join(G, "nachtbahn-bin"), Buffer.concat([program(SWITCHES), program(SWITCHES)])); refused("not known");
   writeFileSync(join(G, "nachtbahn-bin"), program(SWITCHES, "x".repeat(32))); refused("not known"); writeFileSync(join(G, "nachtbahn-bin"), program(SWITCHES));
