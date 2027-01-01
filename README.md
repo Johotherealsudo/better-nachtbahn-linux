@@ -1,6 +1,6 @@
 # Better Nachtbahn for Linux
 
-An unofficial mod for the Linux version of [NACHTBAHN](https://motatodev.itch.io/nachtbahn) by MotatoDev, made for version 1.7.1. It puts [Better Nachtbahn](https://github.com/Johotherealsudo/better-nachtbahn) 4.10.2 into the copy of the game that you own: speed feel, skies, outfits, computer riders, multiplayer, SoundCloud and Spotify on the phone.
+An unofficial mod for the Linux version of [NACHTBAHN](https://motatodev.itch.io/nachtbahn) by MotatoDev, made for version 1.7.1. It puts [Better Nachtbahn](https://github.com/Johotherealsudo/better-nachtbahn) 5.0.0 into the copy of the game that you own: speed feel, skies, outfits, computer riders, multiplayer, SoundCloud and Spotify on the phone.
 
 ![Riding with a song on the phone](https://raw.githubusercontent.com/Johotherealsudo/better-nachtbahn/main/docs/ride.jpg)
 
@@ -60,8 +60,12 @@ In a virtual machine with Ubuntu 24.04 and no graphics card, on 31 December 2026
 
 With 4.10.2, on a fresh Ubuntu 24.04 in the same kind of machine, on 1 January 2027: installing, the start up to the first page without errors, the drawing code of the lyrics is accepted by the graphics driver (software), and uninstalling (every file as before). The search for lyrics with a time for every word was tested there with 4.9.1. The new Lyrics page and the menu button in the game's window for mods were tested on Windows only.
 
+With 5.0.0, on a fresh Ubuntu 24.04 in the same kind of machine, on 1 January 2027: installing, the start up to the first page without errors, and uninstalling (every file as before). **Listen along** hears the Spotify app through PipeWire or PulseAudio (it needs `pactl` and `parec`, on Ubuntu in the package `pulseaudio-utils`). This was tested with a stand-in for the Spotify app: only its sound was heard, not the sound of another program, and its place in the song was right within 0.05 seconds.
+
 **Not tested:**
 
+- **The speech models on Linux.** The mod offers them there, but no song was listened to with them.
+- **The port at the router for multiplayer.** It was tested on Windows only.
 - **The new parts since 4.2.1 on the road**: replay, Real light, cameras, mod presets, Lyrics on the road, and the new riders, bikes and wheelies seen from outside. They were tested on Windows with the same game data, checksum compared.
 - **A ride.** The test system had no pass for the game, so nobody has seen the menu, the road or multiplayer with this version on Linux.
 - The ZIP from itch.io as a whole. Only the two files above are known, not the program that starts them.

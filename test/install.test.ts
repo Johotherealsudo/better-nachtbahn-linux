@@ -31,7 +31,7 @@ test("in and out again: the original comes back byte for byte", () => {
   expect(existsSync(join(G, "resources/app.asar"))).toBe(false); expect(existsSync(join(G, "resources/game.asar"))).toBe(true);
   expect(readFileSync(join(G, "nachtbahn-bin"))).toEqual(program("000010001"));
   expect(JSON.parse(readFileSync(join(app, "package.json"), "utf8")).main).toBe("linux.cjs");
-  expect(readdirSync(app).sort()).toEqual(["linux.cjs", "linux.json", "main.cjs", "music.js", "package.json", "spotify.cjs", "uninstall.sh", "update.cjs"]);
+  expect(readdirSync(app).sort()).toEqual(["hear.cjs", "linux.cjs", "linux.json", "main.cjs", "music.js", "package.json", "spotify.cjs", "uninstall.sh", "update.cjs"]);
   expect(readFileSync(join(app, "music.js"), "utf8")).toContain("The desktop does not answer");
   const again = install(); expect(again.code).toBe(0); expect(files(G)["/nachtbahn-bin"]).toBe(sha(program("000010001")));
   const conf = join(T, "home/.config/nachtbahn"); mkdirSync(join(conf, "Partitions/soundcloud"), { recursive: true }); writeFileSync(join(conf, "settings.json"), "scores");

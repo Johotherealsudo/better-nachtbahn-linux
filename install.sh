@@ -127,8 +127,9 @@ main() {
     [ "$(cd "$NEW" && sha256sum -- * | sum)" = "$(field plus_sha256)" ] || fail 'the download of the mod is not the expected one'
   fi
   # the parts for Windows make room for the ones for Linux
-  rm -f -- "$NEW/spotify.ps1" "$NEW/update.ps1"
-  for t in linux.cjs update.cjs spotify.cjs; do own "linux/$t" "$NEW/$t"; done
+  rm -f -- "$NEW/spotify.ps1" "$NEW/update.ps1" "$NEW/hear.ps1"
+  [ ! -f "$NEW/hear.cjs" ] || mv -- "$NEW/hear.cjs" "$NEW/hear-base.cjs"
+  for t in linux.cjs update.cjs spotify.cjs hear.cjs; do own "linux/$t" "$NEW/$t"; done
   own uninstall.sh "$NEW/uninstall.sh"
   chmod 755 "$NEW/uninstall.sh"
   cp -- "$WORK/pin.json" "$NEW/linux.json"
