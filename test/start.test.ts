@@ -27,8 +27,8 @@ test("the two programs meet in the player's own folder, and nothing is left ther
   chmodSync(own, 0o777); expect(start(TALK, ["--modded"], { LOOK: own })).toContain("no socket"); expect(readdirSync(own)).toEqual([]);
 });
 test("without the sandbox SoundCloud stays off, with it nothing is touched", () => {
-  const main = "const {ipcMain:i}=require('electron');setTimeout(()=>{console.log(JSON.stringify(i.off));i['nb:sc']?.({sender:{send:(c,x)=>console.log(c,x.error)}})},10)";
-  expect(start(main, ["--no-sandbox"])).toContain("nb:state SoundCloud stays off"); expect(start(main, [], { ELECTRON_DISABLE_SANDBOX: "1" })).toContain('["nb:place","nb:sc"]'); expect(start(main, []).trim()).toBe("[]");
+  const main = "const {ipcMain:i}=require('electron');setTimeout(()=>{console.log(JSON.stringify(i.off));for(const n of ['nb:sc','nb:web'])i[n]?.({sender:{send:(c,x)=>console.log(c,x.error)}})},10)";
+  expect(start(main, ["--no-sandbox"])).toContain("nb:state SoundCloud stays off"); expect(start(main, [], { ELECTRON_DISABLE_SANDBOX: "1" })).toContain('["nb:place","nb:sc","nb:web"]'); expect(start(main, ["--no-sandbox"])).toContain("nb:web The browser stays off"); expect(start(main, []).trim()).toBe("[]");
 });
 test("the update button: older, newer, a newer game, and the installer gets the folder of the game", async () => {
   const m = join(T, "up"); mkdirSync(m); cpSync(join(LINUX, "update.cjs"), join(m, "update.cjs")); writeFileSync(join(m, "linux.json"), '{"version":"4.2.1-1"}');

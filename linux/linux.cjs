@@ -96,4 +96,9 @@ if (
     e.sender.send('nb:state', { error });
     return null;
   });
+  ipcMain.removeHandler('nb:web');
+  ipcMain.handle('nb:web', e => {
+    e.sender.send('nb:web', { url: '', error: 'The browser stays off, because the game was started without its sandbox (--no-sandbox).' });
+    return null;
+  });
 }
