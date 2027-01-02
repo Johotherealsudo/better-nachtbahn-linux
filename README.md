@@ -1,6 +1,6 @@
 # Better Nachtbahn for Linux
 
-An unofficial mod for the Linux version of [NACHTBAHN](https://motatodev.itch.io/nachtbahn) by MotatoDev, made for version 1.8.1. It puts [Better Nachtbahn](https://github.com/Johotherealsudo/better-nachtbahn) 6.0.2 into the copy of the game that you own: speed feel, skies, outfits, computer riders, multiplayer, SoundCloud, Spotify and a browser on the phone.
+An unofficial mod for the Linux version of [NACHTBAHN](https://motatodev.itch.io/nachtbahn) by MotatoDev, made for version 1.8.1. It puts [Better Nachtbahn](https://github.com/Johotherealsudo/better-nachtbahn) 6.2.2 into the copy of the game that you own: speed feel, skies, outfits, computer riders, multiplayer, SoundCloud, Spotify, a browser on the phone and a voice assistant.
 
 ![Riding with a song on the phone](https://raw.githubusercontent.com/Johotherealsudo/better-nachtbahn/main/docs/ride.jpg)
 
@@ -40,6 +40,7 @@ The installer also prints a command that works without the cloned folder. The ga
 | Riding, speed feel, skies, outfits, computer riders, multiplayer | The same files as on Windows. Everybody in a ride needs the same mod version |
 | SoundCloud, ad blocker | The same. If the game was started with `--no-sandbox`, SoundCloud stays off, because then a website would not be locked in |
 | Spotify | The mod asks your desktop what is playing (MPRIS, like the media keys), with `busctl` from systemd. Without systemd there is no Spotify, everything else works |
+| Voice assistant | The AI needs a graphics card that the browser engine of the game can use for it (WebGPU), and on Linux that is often switched off. Then only the fixed commands work, without spoken answers. In the list of microphones "The one of Windows" means the default one of your system |
 | **F8** page in the game's window for mods | Works. On X11 it lies exactly over the game. On Wayland a program may not choose its place, so the page takes the whole screen |
 | **Update the mod** | Looks at this project, not at the Windows one. So a new version may come later here, or not at all |
 | The game's own **Look for updates** | Off while the mod is in. The mod fits one version of the game only, and the game would load a newer one into it. For a new version of the game unpack its new ZIP, then install the mod again when there is one for it |
@@ -74,8 +75,11 @@ With 5.8.0 and NACHTBAHN 1.8.1, in the same way, on 2 January 2027: installing, 
 
 With 6.0.2 and NACHTBAHN 1.8.1, in the same way, on 2 January 2027: installing, the start up to the first page without errors, the files of the Hokkaido and Riviera roads, and uninstalling (every file as before). Riviera was not ridden on Linux, because the machine has no pass. It was tested on Windows.
 
+With 6.2.2 and NACHTBAHN 1.8.1, in the same way, on 2 January 2027: installing, the start up to the first page without errors, the voice assistant with fixed commands (a German recording with engine noise instead of a microphone was written down correctly), and uninstalling (every file as before).
+
 **Not tested:**
 
+- **The AI of the voice assistant on Linux**, its spoken answers, a real microphone, the stats during a ride and uBlock Origin in the browser. They were tested on Windows, the microphone there with recordings only.
 - **The speech models on Linux.** The mod offers them there, but no song was listened to with them.
 - **The port at the router for multiplayer.** It was tested on Windows only.
 - **The new parts since 4.2.1 on the road**: replay, Real light, cameras, mod presets, Lyrics on the road, and the new riders, bikes and wheelies seen from outside. They were tested on Windows with the same game data, checksum compared.
