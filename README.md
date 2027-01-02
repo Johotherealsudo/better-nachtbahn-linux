@@ -1,6 +1,6 @@
 # Better Nachtbahn for Linux
 
-An unofficial mod for the Linux version of [NACHTBAHN](https://motatodev.itch.io/nachtbahn) by MotatoDev, made for version 1.8.1. It puts [Better Nachtbahn](https://github.com/Johotherealsudo/better-nachtbahn) 5.8.0 into the copy of the game that you own: speed feel, skies, outfits, computer riders, multiplayer, SoundCloud, Spotify and a browser on the phone.
+An unofficial mod for the Linux version of [NACHTBAHN](https://motatodev.itch.io/nachtbahn) by MotatoDev, made for version 1.8.1. It puts [Better Nachtbahn](https://github.com/Johotherealsudo/better-nachtbahn) 6.0.0 into the copy of the game that you own: speed feel, skies, outfits, computer riders, multiplayer, SoundCloud, Spotify and a browser on the phone.
 
 ![Riding with a song on the phone](https://raw.githubusercontent.com/Johotherealsudo/better-nachtbahn/main/docs/ride.jpg)
 
@@ -71,6 +71,8 @@ With 5.3.0 and NACHTBAHN 1.8.1, in the same way, on 2 January 2027: installing, 
 With 5.7.0 and NACHTBAHN 1.8.1, in the same way, on 2 January 2027: installing, the start up to the first page without errors, the picture of the lyrics for the phone, the files of the Hokkaido road, and uninstalling (every file as before). Hokkaido, the traffic there and the lyrics during a ride were not seen on Linux. They were tested on Windows.
 
 With 5.8.0 and NACHTBAHN 1.8.1, in the same way, on 2 January 2027: installing, the start up to the first page without errors, the moving preview of the lyrics, and uninstalling (every file as before). The preview was not seen beside the real settings on Linux, because the machine has no pass. It was tested on Windows.
+
+With 6.0.0 and NACHTBAHN 1.8.1, in the same way, on 2 January 2027: installing, the start up to the first page without errors, the files of the Hokkaido and Riviera roads, and uninstalling (every file as before). Riviera was not ridden on Linux, because the machine has no pass. It was tested on Windows.
 
 **Not tested:**
 
