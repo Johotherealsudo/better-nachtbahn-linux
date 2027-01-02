@@ -1,6 +1,6 @@
 # Better Nachtbahn for Linux
 
-An unofficial mod for the Linux version of [NACHTBAHN](https://motatodev.itch.io/nachtbahn) by MotatoDev, made for version 1.8.1. It puts [Better Nachtbahn](https://github.com/Johotherealsudo/better-nachtbahn) 5.2.0 into the copy of the game that you own: speed feel, skies, outfits, computer riders, multiplayer, SoundCloud, Spotify and a browser on the phone.
+An unofficial mod for the Linux version of [NACHTBAHN](https://motatodev.itch.io/nachtbahn) by MotatoDev, made for version 1.8.1. It puts [Better Nachtbahn](https://github.com/Johotherealsudo/better-nachtbahn) 5.3.0 into the copy of the game that you own: speed feel, skies, outfits, computer riders, multiplayer, SoundCloud, Spotify and a browser on the phone.
 
 ![Riding with a song on the phone](https://raw.githubusercontent.com/Johotherealsudo/better-nachtbahn/main/docs/ride.jpg)
 
@@ -65,6 +65,8 @@ With 5.0.0, on a fresh Ubuntu 24.04 in the same kind of machine, on 1 January 20
 With 5.1.2 and NACHTBAHN 1.8.1, on a fresh Ubuntu 24.04 in the same kind of machine, on 1 January 2027: installing, the start up to the first page without errors, and uninstalling (every file as before).
 
 With 5.2.0 and NACHTBAHN 1.8.1, in the same way, on 2 January 2027: installing, the start up to the first page without errors, the browser for the phone with Wikipedia and a YouTube film, and uninstalling (every file as before). The film was not seen on the phone during a ride, and its sound was not heard.
+
+With 5.3.0 and NACHTBAHN 1.8.1, in the same way, on 2 January 2027: installing, the start up to the first page without errors, and uninstalling (every file as before). The tablet was not seen on Linux, because the machine has no pass for the ride. It was tested on Windows.
 
 **Not tested:**
 
